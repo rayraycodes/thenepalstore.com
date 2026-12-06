@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 29" role="img" aria-label="The Nepal Store">
+  <!-- The mark for dark grounds: snow tiers, with lamplight in the doorway. -->
+  <rect x="16" y="18" width="4" height="11" fill="#FFC043"/>
+  <path fill="#FFFFFF" d="M16 0h4v5h-4zM12 6h12v5H12zM8 12h20v5H8zM4 18h12v5H4zM20 18h12v5H20zM0 24h16v5H0zM20 24h16v5H20z"/>
+</svg>

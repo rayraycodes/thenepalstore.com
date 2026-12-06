@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Nepal Store: a marketplace for Nepal, coming soon</title>
+  <meta name="description" content="The Nepal Store is a marketplace from Nepal to doorsteps across the world, and from the world to Nepalese homes. Coming soon.">
+  <meta name="theme-color" content="#0B1140">
+  <link rel="canonical" href="https://thenepalstore.com/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="The Nepal Store">
+  <meta property="og:title" content="The Nepal Store: coming soon">
+  <meta property="og:description" content="From Nepal to doorsteps across the world, and from the world to Nepalese homes. A marketplace for Nepal and the rest of the world.">
+  <meta property="og:url" content="https://thenepalstore.com/">
+  <meta property="og:image" content="https://thenepalstore.com/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Nepal Store. From Nepal to doorsteps across the world, and from the world to Nepalese homes. A stepped building at night with a light on in its doorway, under a sign that reads Coming soon.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wdth,wght@75..125,100..800&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="page">
+    <header class="top">
+      <div class="wrap">
+        <p class="lockup">
+          <svg class="lockup__mark" viewBox="0 0 36 29" aria-hidden="true"><rect class="lit" x="16" y="18" width="4" height="11"/><path d="M16 0h4v5h-4zM12 6h12v5H12zM8 12h20v5H8zM4 18h12v5H4zM20 18h12v5H20zM0 24h16v5H0zM20 24h16v5H20z"/></svg>
+          <span><span class="lockup__en">The Nepal Store</span><span class="lockup__ne" lang="ne">नेपाल स्टोर</span></span>
+        </p>
+      </div>
+    </header>
+
+    <main class="stage">
+      <div class="wrap">
+        <div class="stage__grid">
+
+          <!-- The mark as a house at night: five tiers, a lit doorway, and a sign over the door. -->
+          <div class="gate" data-gate>
+            <span class="gate__halo" aria-hidden="true"></span>
+            <span class="gate__spill" aria-hidden="true"></span>
+            <span class="gate__door" aria-hidden="true"></span>
+            <span class="gate__tier" style="--x:16;--y:0;--w:4;--i:4" aria-hidden="true"></span>
+            <span class="gate__tier" style="--x:12;--y:6;--w:12;--i:3" aria-hidden="true"></span>
+            <p class="gate__tier gate__sign" style="--x:8;--y:12;--w:20;--i:2">
+              <span class="gate__word gate__word--en" data-sign-en>Coming soon</span>
+              <span class="gate__word gate__word--ne" lang="ne" data-sign-ne>चाँडै आउँदैछ</span>
+            </p>
+            <span class="gate__tier" style="--x:4;--y:18;--w:12;--i:1" aria-hidden="true"></span>
+            <span class="gate__tier" style="--x:20;--y:18;--w:12;--i:1" aria-hidden="true"></span>
+            <span class="gate__tier" style="--x:0;--y:24;--w:16;--i:0" aria-hidden="true"></span>
+            <span class="gate__tier" style="--x:20;--y:24;--w:16;--i:0" aria-hidden="true"></span>
+          </div>
+
+          <div class="pitch">
+            <h1 class="pitch__title"><span><span>From Nepal</span> <span>to doorsteps</span> <span>across the world,</span></span> <span><span>and from the world</span> <span>to Nepalese homes.</span></span></h1>
+            <p class="pitch__ne" lang="ne"><span>नेपालबाट विश्वभरका घरदैलोसम्म,</span> <span>विश्वबाट नेपाली घरघरसम्म।</span></p>
+            <p class="pitch__body">A marketplace for Nepal and the rest of the world. In Nepal, buy and sell across the country. From abroad, sell in Nepal or buy from Nepal.</p>
+
+            <form class="signup" data-signup data-endpoint="" data-store-email="thenepalstore@gmail.com" action="mailto:thenepalstore@gmail.com?subject=Tell%20me%20when%20The%20Nepal%20Store%20opens" method="post" enctype="text/plain" novalidate>
+              <label class="signup__label" for="email">Email address</label>
+              <div class="signup__row">
+                <input class="field__input" id="email" name="email" type="email" autocomplete="email" placeholder="name@example.com" required aria-describedby="signup-status">
+                <button class="button" type="submit">Tell me when it opens</button>
+              </div>
+              <p class="signup__status" id="signup-status" data-status role="status"></p>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap foot__row">
+        <p><a href="mailto:thenepalstore@gmail.com">thenepalstore@gmail.com</a></p>
+        <p>© 2026 The Nepal Store</p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="site.js"></script>
+</body>
+</html>

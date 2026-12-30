@@ -1,92 +1,14 @@
 /*
  * site.js
- * The "Goods go both ways" picker, and the two "tell me when it opens" forms.
+ * The "tell me when it opens" form.
  *
  * Collecting sign-ups: GitHub Pages serves files and can't store a form. Put the
- * URL of a form service, such as Formspree, in each form's data-endpoint in
+ * URL of a form service, such as Formspree, in the form's data-endpoint in
  * index.html. While it is empty, the form opens the visitor's email app with a
  * note addressed to the store instead, so nothing is silently dropped.
  */
 (function () {
   'use strict';
-
-  /* ---------- Goods go both ways ---------- */
-
-  const ways = document.querySelector('[data-ways]');
-
-  /* For each choice: who is where, which doors are lit, which ways are drawn. */
-  const routes = {
-    'nepal-buy': {
-      answer: 'Goods from across Nepal, and from sellers abroad, come to your home.',
-      goods: 'What would you like to buy?',
-      places: { town: 'Elsewhere in Nepal', nepal: 'You, in Nepal', abroad: 'Abroad' },
-      lit: ['nepal'], on: ['town-nepal', 'abroad-nepal']
-    },
-    'nepal-sell': {
-      answer: 'Your goods go to homes across Nepal, and to doorsteps abroad.',
-      goods: 'What would you like to sell?',
-      places: { town: 'Elsewhere in Nepal', nepal: 'You, in Nepal', abroad: 'Abroad' },
-      lit: ['town', 'abroad'], on: ['nepal-town', 'nepal-abroad']
-    },
-    'abroad-buy': {
-      answer: 'Goods from Nepal come to your doorstep, wherever you live.',
-      goods: 'What would you like to buy?',
-      places: { town: 'Pokhara', nepal: 'Kathmandu', abroad: 'You, abroad' },
-      lit: ['abroad'], on: ['nepal-abroad-only', 'town-abroad']
-    },
-    'abroad-sell': {
-      answer: 'Your goods go to homes across Nepal.',
-      goods: 'What would you like to sell?',
-      places: { town: 'Pokhara', nepal: 'Kathmandu', abroad: 'You, abroad' },
-      lit: ['nepal', 'town'], on: ['abroad-nepal-only', 'abroad-town']
-    }
-  };
-
-  const showRoute = () => {
-    const where = ways.elements.where.value;
-    const route = routes[where + '-' + ways.elements.want.value];
-    ways.querySelector('[data-answer]').textContent = route.answer;
-    ways.querySelector('[data-goods-label]').textContent = route.goods;
-    ways.querySelectorAll('[data-place]').forEach((el) => {
-      el.textContent = route.places[el.dataset.place];
-      el.classList.toggle('is-you', el.dataset.place === where);
-    });
-    ways.querySelectorAll('[data-house]').forEach((el) => {
-      el.classList.toggle('is-lit', route.lit.includes(el.dataset.house));
-    });
-    ways.querySelectorAll('[data-way]').forEach((el) => {
-      el.classList.toggle('is-on', route.on.includes(el.dataset.way));
-    });
-  };
-
-  if (ways) {
-    showRoute();
-    ways.addEventListener('change', (event) => {
-      if (event.target.type !== 'radio') return;
-      ways.classList.add('is-picked');
-      showRoute();
-    });
-    /* "Choose sell", in the questions, picks it on the way up. */
-    document.querySelectorAll('[data-choose]').forEach((link) => {
-      link.addEventListener('click', () => {
-        ways.elements.want.value = link.dataset.choose;
-        showRoute();
-      });
-    });
-  }
-
-  /* ---------- Sign-up ---------- */
-
-  /* The answer to a sign-up: the lamp in the doorway is turned up, and the sign changes. */
-  const gate = document.querySelector('[data-gate]');
-  const brighten = () => {
-    if (!gate) return;
-    gate.classList.add('is-bright');
-    const en = gate.querySelector('[data-sign-en]');
-    const ne = gate.querySelector('[data-sign-ne]');
-    if (en) en.textContent = 'See you soon';
-    if (ne) ne.textContent = 'चाँडै भेटौँला';
-  };
 
   const setUp = (form) => {
     const input = form.querySelector('input[type="email"]');
@@ -100,10 +22,6 @@
 
     const note = (email) => {
       const lines = ['Please tell me when The Nepal Store opens.', '', 'My email: ' + email];
-      if (form.elements.where) {
-        lines.push('I’m ' + (form.elements.where.value === 'nepal' ? 'in Nepal' : 'abroad') + ' and I want to ' + form.elements.want.value + '.');
-        if (form.elements.goods.value.trim()) lines.push('Goods: ' + form.elements.goods.value.trim());
-      }
       return 'mailto:' + storeEmail + '?subject=' + encodeURIComponent('Tell me when The Nepal Store opens') + '&body=' + encodeURIComponent(lines.join('\n'));
     };
     const mailLink = (href) => {
@@ -133,7 +51,6 @@
         link.click();
         link.remove();
         say(['Your email app should have opened with a note to us. Send it and we’ll tell you when it opens. Nothing opened? Write to ', mailLink(), '.']);
-        brighten();
         return;
       }
 
@@ -147,9 +64,7 @@
         });
         if (!response.ok) throw new Error('Sign-up failed with status ' + response.status);
         input.value = '';
-        if (form.elements.goods) form.elements.goods.value = '';
         say('You’re on the list. We’ll tell you when it opens, at ' + email + '.');
-        brighten();
       } catch (error) {
         say(['That didn’t go through. Try again, or write to ', mailLink(note(email)), '.']);
       } finally {

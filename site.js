@@ -2,10 +2,10 @@
  * site.js
  * The "Goods go both ways" picker, and the two "tell me when it opens" forms.
  *
- * Collecting sign-ups: the forms are set up for Netlify Forms, which reads the
- * data-netlify attribute in index.html when the site is deployed. To use another
- * service, put its URL in each form's data-endpoint. If data-endpoint is empty,
- * the form opens the visitor's email app with a note to the store instead.
+ * Collecting sign-ups: GitHub Pages serves files and can't store a form. Put the
+ * URL of a form service, such as Formspree, in each form's data-endpoint in
+ * index.html. While it is empty, the form opens the visitor's email app with a
+ * note addressed to the store instead, so nothing is silently dropped.
  */
 (function () {
   'use strict';

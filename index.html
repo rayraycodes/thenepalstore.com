@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The Nepal Store: a marketplace for Nepal, coming soon</title>
+  <title>The Nepal Store: buy and sell between Nepal and the world, coming soon</title>
   <meta name="description" content="The Nepal Store is a marketplace from Nepal to doorsteps across the world, and from the world to Nepalese homes. Coming soon.">
   <meta name="theme-color" content="#0B1140">
   <link rel="canonical" href="https://thenepalstore.com/">
@@ -30,15 +30,20 @@
 
   <div class="page">
     <header class="top">
-      <div class="wrap">
+      <div class="wrap top__row">
         <p class="lockup">
           <svg class="lockup__mark" viewBox="0 0 36 29" aria-hidden="true"><rect class="lit" x="16" y="18" width="4" height="11"/><path d="M16 0h4v5h-4zM12 6h12v5H12zM8 12h20v5H8zM4 18h12v5H4zM20 18h12v5H20zM0 24h16v5H0zM20 24h16v5H20z"/></svg>
           <span><span class="lockup__en">The Nepal Store</span><span class="lockup__ne" lang="ne">नेपाल स्टोर</span></span>
         </p>
+        <nav class="top__nav" aria-label="On this page">
+          <a href="#ways">Buy or sell</a>
+          <a href="#questions">Questions</a>
+        </nav>
       </div>
     </header>
 
-    <main class="stage">
+    <main>
+    <section class="stage" aria-label="Coming soon">
       <div class="wrap">
         <div class="stage__grid">
 
@@ -64,7 +69,7 @@
             <p class="pitch__ne" lang="ne"><span>नेपालबाट विश्वभरका घरदैलोसम्म,</span> <span>विश्वबाट नेपाली घरघरसम्म।</span></p>
             <p class="pitch__body">A marketplace for Nepal and the rest of the world. In Nepal, buy and sell across the country. From abroad, sell in Nepal or buy from Nepal.</p>
 
-            <form class="signup" data-signup data-endpoint="" data-store-email="thenepalstore@gmail.com" action="mailto:thenepalstore@gmail.com?subject=Tell%20me%20when%20The%20Nepal%20Store%20opens" method="post" enctype="text/plain" novalidate>
+            <form class="signup" name="opening" data-signup data-endpoint="" data-store-email="thenepalstore@gmail.com" action="mailto:thenepalstore@gmail.com?subject=Tell%20me%20when%20The%20Nepal%20Store%20opens" method="post" enctype="text/plain" novalidate>
               <label class="signup__label" for="email">Email address</label>
               <div class="signup__row">
                 <input class="field__input" id="email" name="email" type="email" autocomplete="email" placeholder="name@example.com" required aria-describedby="signup-status">
@@ -76,6 +81,93 @@
 
         </div>
       </div>
+    </section>
+
+    <!-- Four ways through the marketplace. The lamp comes on at the door the goods are going to. -->
+    <section class="ways" id="ways" aria-labelledby="ways-title">
+      <div class="wrap">
+        <form class="ways__grid" name="buy-or-sell" data-signup data-ways data-endpoint="" data-store-email="thenepalstore@gmail.com" action="mailto:thenepalstore@gmail.com?subject=Tell%20me%20when%20The%20Nepal%20Store%20opens" method="post" enctype="text/plain" novalidate>
+
+          <div class="ways__ask">
+            <h2 class="heading" id="ways-title">Goods go both ways</h2>
+            <p class="lede">Say where you are and what you want to do. The lamp comes on at the door the goods are going to.</p>
+            <div class="picks">
+              <fieldset class="pick">
+                <legend>I’m</legend>
+                <label><input type="radio" name="where" value="nepal"><span>in Nepal</span></label>
+                <label><input type="radio" name="where" value="abroad" checked><span>abroad</span></label>
+              </fieldset>
+              <fieldset class="pick">
+                <legend>I want to</legend>
+                <label><input type="radio" name="want" value="buy" checked><span>buy</span></label>
+                <label><input type="radio" name="want" value="sell"><span>sell</span></label>
+              </fieldset>
+            </div>
+          </div>
+
+          <div class="ways__scene" aria-hidden="true">
+            <svg viewBox="20 40 680 240">
+              <defs>
+                <radialGradient id="lamp"><stop offset="0" stop-color="#FFC043" stop-opacity=".75"/><stop offset=".5" stop-color="#F4A417" stop-opacity=".2"/><stop offset="1" stop-color="#F4A417" stop-opacity="0"/></radialGradient>
+                <linearGradient id="glass" x2="0" y2="1"><stop offset="0" stop-color="#B0BEFF" stop-opacity=".5"/><stop offset="1" stop-color="#8094FF" stop-opacity=".24"/></linearGradient>
+              </defs>
+                <g class="house" data-house="town"><ellipse class="house__glow" cx="120" cy="200" rx="68" ry="60" fill="url(#lamp)"/><g class="house__tiers"><rect x="112" y="104" width="16" height="20" rx="1.2"/><rect x="96" y="128" width="48" height="20" rx="1.2"/><rect x="80" y="152" width="80" height="20" rx="1.2"/><rect x="64" y="176" width="48" height="20" rx="1.2"/><rect x="128" y="176" width="48" height="20" rx="1.2"/><rect x="48" y="200" width="64" height="20" rx="1.2"/><rect x="128" y="200" width="64" height="20" rx="1.2"/></g><rect class="house__door" x="113.4" y="176" width="13.2" height="44" rx="1"/></g>
+                <g class="house" data-house="nepal"><ellipse class="house__glow" cx="360" cy="195" rx="85" ry="75" fill="url(#lamp)"/><g class="house__tiers"><rect x="350" y="75" width="20" height="25" rx="1.5"/><rect x="330" y="105" width="60" height="25" rx="1.5"/><rect x="310" y="135" width="100" height="25" rx="1.5"/><rect x="290" y="165" width="60" height="25" rx="1.5"/><rect x="370" y="165" width="60" height="25" rx="1.5"/><rect x="270" y="195" width="80" height="25" rx="1.5"/><rect x="370" y="195" width="80" height="25" rx="1.5"/></g><rect class="house__door" x="351.75" y="165" width="16.5" height="55" rx="1"/></g>
+                <g class="house" data-house="abroad"><ellipse class="house__glow" cx="600" cy="195" rx="85" ry="75" fill="url(#lamp)"/><g class="house__tiers"><rect x="620" y="75" width="25" height="25" rx="1.5"/><rect x="540" y="105" width="120" height="25" rx="1.5"/><rect x="540" y="135" width="120" height="25" rx="1.5"/><rect x="540" y="165" width="50" height="25" rx="1.5"/><rect x="610" y="165" width="50" height="25" rx="1.5"/><rect x="540" y="195" width="50" height="25" rx="1.5"/><rect x="610" y="195" width="50" height="25" rx="1.5"/></g><rect class="house__door" x="591.75" y="165" width="16.5" height="55" rx="1"/></g>
+                <g class="way" data-way="town-nepal"><path class="way__line" pathLength="1" d="M120 228V250q0 14 14 14H336q14 0 14 -14V236"/><path class="way__tip" d="M342 242l8 -9l8 9"/></g>
+                <g class="way" data-way="abroad-nepal"><path class="way__line" pathLength="1" d="M600 228V250q0 14 -14 14H384q-14 0 -14 -14V236"/><path class="way__tip" d="M362 242l8 -9l8 9"/></g>
+                <g class="way" data-way="nepal-town"><path class="way__line" pathLength="1" d="M350 228V250q0 14 -14 14H134q-14 0 -14 -14V236"/><path class="way__tip" d="M112 242l8 -9l8 9"/></g>
+                <g class="way" data-way="nepal-abroad-only"><path class="way__line" pathLength="1" d="M360 228V250q0 14 14 14H586q14 0 14 -14V236"/><path class="way__tip" d="M592 242l8 -9l8 9"/></g>
+                <g class="way" data-way="abroad-nepal-only"><path class="way__line" pathLength="1" d="M600 228V250q0 14 -14 14H374q-14 0 -14 -14V236"/><path class="way__tip" d="M352 242l8 -9l8 9"/></g>
+                <g class="way" data-way="nepal-abroad"><path class="way__line" pathLength="1" d="M370 228V250q0 14 14 14H586q14 0 14 -14V236"/><path class="way__tip" d="M592 242l8 -9l8 9"/></g>
+                <g class="way" data-way="town-abroad"><path class="way__line" pathLength="1" d="M120 228V250q0 14 14 14H586q14 0 14 -14V236"/><path class="way__tip" d="M592 242l8 -9l8 9"/></g>
+                <g class="way" data-way="abroad-town"><path class="way__line" pathLength="1" d="M600 228V250q0 14 -14 14H134q-14 0 -14 -14V236"/><path class="way__tip" d="M112 242l8 -9l8 9"/></g>
+            </svg>
+            <div class="ways__places">
+              <span data-place="town">Pokhara</span>
+              <span data-place="nepal">Kathmandu</span>
+              <span data-place="abroad">You, abroad</span>
+            </div>
+          </div>
+
+          <div class="ways__tell">
+            <p class="ways__answer" data-answer role="status">Goods from Nepal come to your doorstep, wherever you live.</p>
+            <label class="signup__label" for="goods"><span data-goods-label>What would you like to buy?</span> <span class="optional">Optional</span></label>
+            <input class="field__input field__input--pane" id="goods" name="goods" type="text" maxlength="200" autocomplete="off">
+            <label class="signup__label" for="email-ways">Email address</label>
+            <div class="signup__row">
+              <input class="field__input" id="email-ways" name="email" type="email" autocomplete="email" placeholder="name@example.com" required aria-describedby="ways-status">
+              <button class="button" type="submit">Tell me when it opens</button>
+            </div>
+            <p class="signup__status" id="ways-status" data-status role="status"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="questions" id="questions" aria-labelledby="questions-title">
+      <div class="wrap questions__grid">
+        <h2 class="heading" id="questions-title">Before the doors open</h2>
+        <dl class="answers">
+          <div>
+            <dt>When does it open?</dt>
+            <dd>There’s no date yet. Leave your email and we’ll tell you when it opens.</dd>
+          </div>
+          <div>
+            <dt>Can I buy anything now?</dt>
+            <dd>Not yet. Nothing is for sale here until the store opens.</dd>
+          </div>
+          <div>
+            <dt>I already make or sell things. What should I do?</dt>
+            <dd><a href="#ways" data-choose="sell">Choose sell</a>, tell us what you have, and leave your email. We’ll write to you when sellers can join.</dd>
+          </div>
+          <div>
+            <dt>What happens to my email address?</dt>
+            <dd>We use it to write to you about The Nepal Store. We don’t sell it. To come off the list, write to <a href="mailto:thenepalstore@gmail.com">thenepalstore@gmail.com</a>.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
     </main>
 
     <footer class="foot">
